@@ -1,0 +1,127 @@
+1.	Configura tu identidad en Git
+
+	Si es la primera vez que utilizas Git, configura tu nombre y correo electrónico:
+
+	git config --global user.name "Tu Nombre"
+	git config --global user.email "tu_correo@email.com"
+
+	Comprobar la configuración:	git config --list
+
+2.	Accede a la carpeta de tu proyecto
+
+	Desde la terminal, sitúate en el directorio que contiene tu proyecto.
+
+	En mi caso: cd C:/coreNetworks/s026_WEB_Pasteleria
+
+	Comprobar que el directorio es correcto: dir
+
+	Se debería ver:
+	
+	CSS
+	IMG
+	JS
+	index.html
+
+3.	Inicializar el repositorio Git
+
+	git init
+
+	Comprueba su estado: git status. Git te mostrará los archivos que todavía no están controlados por versiones.
+
+4.	Añadir los archivos al control de versiones
+
+	git add .
+
+	Este comando añade todos los archivos y carpetas del proyecto a la siguiente confirmación (commit).
+
+	Comprobar: git status
+
+5.	Realizar el primer commit
+
+	git commit -m "Landing Page Pastelería"
+
+	El mensaje describe los cambios que estás guardando.
+
+6.	Crea el repositorio en GitHub
+
+	https://github.com/
+
+	Configúralo así:
+
+	Campo						Valor
+
+	Repository name				s026_WEB_Pasteleria
+
+	Description					Landing Page de una pastelería
+
+	Visibility					Public
+
+	Add README					No marcar
+
+	Add .gitignore				No marcar
+
+	Choose a license			No elegir
+
+	Importante: no marques la opción de crear un README porque ya has inicializado y preparado tu repositorio local.
+
+	Pulsa Create repository.
+
+7.	Conecta tu repositorio local con GitHub
+
+	GitHub te mostrará una dirección similar a esta, (en mi caso):
+
+	https://github.com/jlemailsp-ux/s026_WEB_Pasteleria.git
+
+	Copiar esa dirección y ejecutala en el terminal:
+
+	git remote add origin https://github.com/jlemailsp-ux/s026_WEB_Pasteleria.git
+
+	Comprobación:
+
+	git remote -v
+
+8.	Sube el proyecto a GitHub
+
+	git branch -M main
+
+	Este comando establece main como nombre de la rama principal.
+
+	A continuación:
+
+	git push -u origin main
+
+	Si GitHub te solicita autenticación, sigue el procedimiento de inicio de sesión que te ofrezca el navegador o Git Credential Manager.
+
+9.	Publica el Landing Page con GitHub Pages
+
+	Una vez subido el proyecto:
+
+	a.	Entra en tu repositorio de GitHub.
+
+	b.	Pulsa Settings.
+
+	c.	Selecciona Pages.
+
+	En Build and deployment, selecciona:
+
+		-	Source: Deploy from a branch.
+
+		-	Branch: main.
+
+		-	Folder: / (root).
+
+	Pulsa Save.
+
+	Tu página estará disponible en:
+
+	https://jlemailsp-ux.github.io/s026_WEB_Pasteleria/
+
+10.	Cuando se modifique la página en el futuro:
+
+	No hay que repetir todo el proceso. Bastará con ejecutar:
+
+	git add .
+	git commit -m "Actualización del diseño de la pastelería"
+	git push
+
+	GitHub recibirá los cambios y GitHub Pages actualizará la página publicada.
